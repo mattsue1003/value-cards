@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<title>價值觀與喜歡的事字卡</title>
+<meta name="claude:search" content="圖像字卡：50 張價值觀、50 張喜歡的事。一次看十張，分三步完成：挑選、留下最重要的五張、照著抄到紙上。大圖大字、句子簡短。價值觀卡、興趣卡、value cards、card sort。">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@48,500,1,0&display=block">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17202e);--ink:light-dark(#1d2a44,#f3f5fa);--soft:light-dark(#53607a,#b4bfd3);--line:light-dark(#d5dae4,#3a4760)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+nav,main,footer{padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:4px solid #2f7de1;outline-offset:3px}
+nav{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;justify-content:space-between;padding-block:14px;border-bottom:1px solid var(--line)}
+.sets,.steps{display:flex;gap:8px;margin:0;padding:0;list-style:none}
+.sets button,footer button{min-height:52px;padding:8px 20px;border-radius:26px;border:2px solid var(--line);background:var(--bg);font-weight:500}
+.sets [aria-pressed=true],footer .go{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.steps{gap:18px;color:var(--soft)}
+.steps [aria-current]{color:var(--ink);font-weight:800;text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:7px}
+main{padding-block:22px 130px}
+h1{font-size:clamp(28px,4.5vw,42px);font-weight:800;line-height:1.2;margin:0 0 6px;text-wrap:balance}
+h1:focus{outline:none}
+p{margin:0 0 20px;font-size:19px;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+.card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:clamp(190px,calc((100vh - 330px)/2),320px);padding:14px 8px;border:0;border-radius:22px;background:var(--c);color:#1d2a44}
+.card[aria-pressed=true]{box-shadow:0 0 0 3px var(--bg),0 0 0 7px var(--ink)}
+.ic{font-family:"Material Symbols Rounded";font-size:92px;width:1em;height:1em;line-height:1;overflow:hidden;white-space:nowrap;color:var(--d);font-feature-settings:"liga";-webkit-font-smoothing:antialiased;visibility:hidden}
+.icons .ic{visibility:visible}
+.card b{font-size:27px;font-weight:800;line-height:1.25}
+.card small{font-size:17px;line-height:1.4}
+.ok{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;background:#1d2a44;color:#fff;display:none;place-items:center}
+[aria-pressed=true]>.ok{display:grid}
+.c0{--c:#ffab97;--d:#a32c1c}.c1{--c:#ffd766;--d:#8a5300}.c2{--c:#9bd0f7;--d:#0f4f8a}.c3{--c:#a9dcab;--d:#1d6237}.c4{--c:#f8b9d4;--d:#96255c}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:14px;max-width:760px}
+.list button{position:relative;width:100%;min-height:80px;display:flex;align-items:center;gap:18px;padding:10px 64px 10px 20px;border:0;border-radius:20px;background:var(--c);color:#1d2a44;text-align:left}
+.list .ic{font-size:60px;flex:none}
+.list b{font-size:36px;font-weight:800;line-height:1.2}
+.list .ok{top:20px;right:16px}
+.list [aria-pressed=true]{opacity:.55}
+footer{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-block:12px calc(12px + env(safe-area-inset-bottom,0px))}
+footer .go{margin-left:auto}
+@media(max-width:900px){.grid{gap:14px}.ic{font-size:72px}.card b{font-size:22px}.card small{font-size:16px}}
+@media(max-width:660px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{min-height:180px}.ic{font-size:80px}.card b{font-size:25px}.steps{gap:14px}footer button{padding:8px 14px}main{padding-bottom:170px}}
+</style>
+
+<nav>
+  <div class="sets" role="group" aria-label="選擇字卡">
+    <button id="s-values" data-s="values">價值觀</button>
+    <button id="s-likes" data-s="likes">喜歡的事</button>
+  </div>
+  <ol class="steps"><li>1 挑選</li><li>2 縮小</li><li>3 抄寫</li></ol>
+</nav>
+<main>
+  <h1 id="title" tabindex="-1"></h1>
+  <p id="hint" aria-live="polite"></p>
+  <div id="cards"></div>
+</main>
+<footer id="foot"></footer>
+
+<script>
+{
+const PER=10; // 一頁幾張
+const MAX=5; // 最後留下幾張
+// 每張卡：名稱、圖示、說明
+const D={
+ values:[
+  ['家庭','family_restroom','和家人互相照顧'],
+  ['友情','groups','有知心的朋友'],
+  ['愛','favorite','愛人，也被愛'],
+  ['信任','handshake','能相信彼此'],
+  ['尊重','diversity_3','看重每個人'],
+  ['歸屬感','home','有屬於我的地方'],
+  ['同理心','hearing','懂別人的感受'],
+  ['陪伴','diversity_1','有人在身邊'],
+  ['忠誠','verified_user','守住承諾'],
+  ['包容','all_inclusive','接受彼此不同'],
+  ['真誠','sentiment_satisfied','說真話，不假裝'],
+  ['自由','flight','能自己做選擇'],
+  ['獨立','person','靠自己做到'],
+  ['勇氣','local_fire_department','害怕也願意試'],
+  ['自信','star','相信自己'],
+  ['創意','lightbulb','想出新點子'],
+  ['自律','alarm','管好自己'],
+  ['負責','assignment_turned_in','做好該做的事'],
+  ['接納自己','accessibility_new','對自己好一點'],
+  ['堅持','landscape','不輕易放棄'],
+  ['好奇心','search','想知道為什麼'],
+  ['學習','school','學會新的東西'],
+  ['成長','psychiatry','慢慢變得更好'],
+  ['智慧','psychology','想清楚再決定'],
+  ['挑戰','flag','試試難的事'],
+  ['專業','workspace_premium','把一件事做好'],
+  ['成就感','trophy','完成時很滿足'],
+  ['冒險','explore','嘗試沒做過的事'],
+  ['開放','door_open','願意聽不同想法'],
+  ['反思','history_edu','回頭想一想'],
+  ['健康','ecg_heart','照顧身體和心情'],
+  ['安全感','shield','覺得安心'],
+  ['平靜','spa','心裡很安靜'],
+  ['平衡','balance','忙碌和休息都有'],
+  ['穩定','anchor','生活有規律'],
+  ['簡單','radio_button_unchecked','不用太複雜'],
+  ['快樂','celebration','常常覺得開心'],
+  ['幽默','sentiment_very_satisfied','喜歡笑，也逗人笑'],
+  ['享受當下','hourglass_empty','好好過現在'],
+  ['經濟安穩','savings','錢夠用'],
+  ['助人','volunteer_activism','幫別人的忙'],
+  ['公平','gavel','每個人都被公平對待'],
+  ['感恩','redeem','記得別人的好'],
+  ['善良','favorite_border','對人好'],
+  ['希望','wb_twilight','相信會變好'],
+  ['信仰','folded_hands','心裡有依靠'],
+  ['傳承','account_tree','把重要的事傳下去'],
+  ['愛護環境','globe','珍惜大自然'],
+  ['影響力','campaign','能帶來改變'],
+  ['美感','local_florist','喜歡美的東西']
+ ],
+ likes:[
+  ['散步','directions_walk'],
+  ['跑步','directions_run'],
+  ['騎單車','directions_bike'],
+  ['游泳','pool'],
+  ['爬山','hiking'],
+  ['打球','sports_basketball'],
+  ['健身','fitness_center'],
+  ['伸展、瑜伽','self_improvement'],
+  ['看球賽','stadium'],
+  ['露營','camping'],
+  ['煮東西','skillet'],
+  ['烘焙','cake'],
+  ['畫畫','palette'],
+  ['做手工藝','content_cut'],
+  ['種植物','potted_plant'],
+  ['寫日記','edit_note'],
+  ['拍照','photo_camera'],
+  ['彈奏樂器','piano'],
+  ['拼圖','extension'],
+  ['修理東西','handyman'],
+  ['聽音樂','headphones'],
+  ['看電影','movie'],
+  ['追劇','tv'],
+  ['泡澡','bathtub'],
+  ['睡個好覺','bed'],
+  ['喝咖啡','coffee'],
+  ['喝茶','emoji_food_beverage'],
+  ['吃甜點','icecream'],
+  ['看書','menu_book'],
+  ['在沙發放空','weekend'],
+  ['旅行','luggage'],
+  ['看海','waves'],
+  ['看夜空','nights_stay'],
+  ['曬太陽','sunny'],
+  ['逛街','storefront'],
+  ['吃美食','ramen_dining'],
+  ['看展覽','museum'],
+  ['搭火車','train'],
+  ['走進森林','forest'],
+  ['釣魚','phishing'],
+  ['和朋友聊天','forum'],
+  ['和家人吃飯','dinner_dining'],
+  ['陪寵物','pets'],
+  ['唱歌','mic'],
+  ['玩桌遊','casino'],
+  ['打電動','sports_esports'],
+  ['慶祝節日','festival'],
+  ['送禮物','featured_seasonal_and_gifts'],
+  ['參加社團','groups_2'],
+  ['打電話聊天','call']
+ ]
+};
+const Q={values:'哪些對你很重要？',likes:'你喜歡做哪些事？'};
+const $=s=>document.querySelector(s);
+const fresh=()=>({set:'values',values:{step:1,page:0,pick:[],keep:[],done:[]},likes:{step:1,page:0,pick:[],keep:[],done:[]}});
+let S=fresh(),old=null,msg='';
+const pages=()=>Math.ceil(D[S.set].length/PER);
+const tick='<span class="ok"><svg width="24" height="24" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg></span>';
+const inner=i=>{const [w,ic,s]=D[S.set][i];return `<span class="ic" aria-hidden="true">${ic}</span><b>${w}</b>${s?`<small>${s}</small>`:''}`};
+const color=i=>'c'+Math.floor(i/10);
+const grid=(ids,on)=>`<div class="grid">${ids.map(i=>`<button class="card ${color(i)}" data-i="${i}" aria-pressed="${on.includes(i)}">${inner(i)}${tick}</button>`).join('')}</div>`;
+const btn=(id,t,go)=>`<button id="${id}"${go?' class="go"':''}>${t}</button>`;
+const save=()=>{try{sessionStorage.setItem('cards',JSON.stringify(S))}catch{}};
+const draw=()=>{
+  const c=S[S.set];let t,h,m,f='';
+  if(c.step===1){
+    const last=c.page===pages()-1;
+    t=Q[S.set];h=`點你想要的卡片。可以都不選。第 ${c.page+1} 頁，共 ${pages()} 頁。已選 ${c.pick.length} 張。`;
+    m=grid(D[S.set].map((_,i)=>i).slice(c.page*PER,c.page*PER+PER),c.pick);
+    if(c.page)f+=btn('prev','上一頁');
+    if(c.pick.length&&!last)f+=btn('enough','先挑到這裡');
+    f+=last?btn('enough','挑好了',1):btn('next','下一頁',1);
+  }else if(c.step===2){
+    t=`留下最重要的 ${MAX} 張`;h=`點你最想留下的卡片。已留下 ${c.keep.length} 張。`;
+    m=grid(c.pick,c.keep);f=btn('back','回去挑選')+btn('copy','選好了',1);
+  }else{
+    t='把這些字寫到紙上';h='一次寫一個。寫好了，就點一下。';
+    m=`<ol class="list">${c.keep.map(i=>{const [w,ic]=D[S.set][i];return `<li><button class="${color(i)}" data-i="${i}" aria-pressed="${c.done.includes(i)}"><span class="ic" aria-hidden="true">${ic}</span><b>${w}</b>${tick}</button></li>`}).join('')}</ol>`;
+    f=btn('back','回去修改')+btn('reset','全部重來')+(S.set==='values'?btn('likes','接著挑喜歡的事',1):'');
+  }
+  if(old)f=btn('undo','復原剛才的內容')+f;
+  $('#title').textContent=t;$('#hint').textContent=msg||h;msg='';
+  $('#cards').innerHTML=m;$('#foot').innerHTML=f;
+  document.querySelectorAll('.sets button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===S.set));
+  document.querySelectorAll('.steps li').forEach((l,i)=>i+1===c.step?l.setAttribute('aria-current','step'):l.removeAttribute('aria-current'));
+  save();
+};
+const turn=()=>{draw();scrollTo(0,0);$('#title').focus({preventScroll:true})};
+const flip=(a,i)=>{const n=a.indexOf(i);n<0?a.push(i):a.splice(n,1)};
+$('.sets').onclick=e=>{const s=e.target.dataset.s;if(s){S.set=s;turn()}};
+$('#cards').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const i=+b.dataset.i,c=S[S.set];old=null;
+  if(c.step===1){flip(c.pick,i);c.keep=c.keep.filter(k=>c.pick.includes(k))}
+  else if(c.step===2){if(c.keep.length>=MAX&&!c.keep.includes(i))msg=`已經有 ${MAX} 張了。想換的話，先點掉一張。`;else flip(c.keep,i)}
+  else flip(c.done,i);
+  draw();$(`#cards [data-i="${i}"]`).focus({preventScroll:true});
+};
+$('#foot').onclick=e=>{
+  const id=e.target.id,c=S[S.set];if(!id||id==='foot')return;
+  if(id==='next')c.page++;
+  if(id==='prev')c.page--;
+  if(id==='enough'){
+    if(!c.pick.length)msg='還沒有挑卡片。先選一張你喜歡的。';
+    else if(c.pick.length<=MAX){c.keep=[...c.pick];c.done=[];c.step=3}
+    else c.step=2;
+  }
+  if(id==='copy'){if(c.keep.length){c.done=[];c.step=3}else msg='先點一張你想留下的卡片。'}
+  if(id==='back')c.step=c.step===3&&c.pick.length>MAX?2:1;
+  if(id==='likes')S.set='likes';
+  if(id==='reset'){old=S;S=fresh()}
+  else if(id==='undo'){S=old;old=null}
+  else old=null;
+  turn();
+};
+try{const s=JSON.parse(sessionStorage.getItem('cards'));if(s?.values&&s.likes)S=s}catch{}
+document.fonts.load('48px "Material Symbols Rounded"','home').then(f=>{if(f.length)document.documentElement.classList.add('icons')},()=>{});
+draw();
+}
+</script>
+</html>
